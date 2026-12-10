@@ -116,4 +116,72 @@ The central aisle occupies the region between $Y=35$ and $Y=45$. Each workstatio
 The binary variable $z_i$ determines the selected side:
 
 $$
-Y_i+\frac{height_i}{2}\le
+Y_i+\frac{height_i}{2}\leq 35+Mz_i
+$$
+
+$$
+Y_i-\frac{height_i}{2}\geq 45-M(1-z_i)
+$$
+
+where $M$ is a sufficiently large constant.
+
+### 4.5 Absolute Distance Linearization
+
+The Manhattan distance requires the absolute differences between workstation coordinates:
+
+$$
+Xdiff_{ij}=|X_i-X_j|
+$$
+
+$$
+Ydiff_{ij}=|Y_i-Y_j|
+$$
+
+These absolute values are linearized using the binary variables $c_{ij}$ and $d_{ij}$, respectively, together with Big-M constraints.
+
+### 4.6 Non-Overlapping Constraints
+
+To prevent workstations from overlapping, each pair must be separated along at least one coordinate axis.
+
+The binary variables $a_{ij}$ and $b_{ij}$ control the relaxation of the X- and Y-separation requirements:
+
+$$
+a_{ij}+b_{ij}\leq 1
+$$
+
+$$
+Xdiff_{ij}\geq
+\frac{width_i+width_j}{2}-Ma_{ij}
+$$
+
+$$
+Ydiff_{ij}\geq
+\frac{height_i+height_j}{2}-Mb_{ij}
+$$
+
+The formulation uses a small positive parameter $\epsilon$ and Big-M constraints to link the binary variables to the coordinate differences.
+
+## 5. Model Implementation
+
+The mathematical model is implemented in GAMS as a Mixed-Integer Programming (MIP) model.
+
+The implementation includes:
+
+- Binary orientation selection for each workstation.
+- Continuous coordinate and dimension variables.
+- Big-M linearization for absolute coordinate differences.
+- Binary disjunctive constraints for workstation non-overlap.
+- Constraints for hall boundaries and central aisle clearance.
+
+The model is solved using GAMS with a MIP solver, minimizing the total material handling cost.
+
+## 6. Sensitivity Analysis
+
+Two sensitivity experiments are considered in the project:
+
+1. **Workstation 4 Dimensions:** Increasing the dimensions of workstation 4 by 5 units at each iteration to investigate the effect on layout feasibility.
+2. **Material Flow Between Workstations 1 and 5:** Increasing the flow between workstations 1 and 5 in increments of 5, up to 20, and examining the resulting layout and objective value.
+
+## 7. Individual Contribution
+
+The mathematical formulation was developed collaboratively as part of the group project. My primary responsibility was the GAMS implementation of the facility layout optimization model, including its decision variables, objective function, and spatial constraints.
