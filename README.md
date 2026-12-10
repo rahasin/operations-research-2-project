@@ -1,6 +1,6 @@
 # Operations Research II: Mathematical Modeling and Optimization
 
-A group project completed as part of the Operations Research II course at Sharif University of Technology, focusing on mathematical modeling and computational optimization using GAMS and Python.
+A group project completed as part of the **Operations Research II** course at **Sharif University of Technology** (Fall 2024), focusing on mathematical modeling and computational optimization using GAMS and Python.
 
 The project addresses two optimization problems: **Facility Layout Optimization** and **Flow Free Puzzle Modeling**.
 
@@ -8,7 +8,7 @@ The project addresses two optimization problems: **Facility Layout Optimization*
 
 ### 1. Facility Layout Optimization
 
-The main problem concerns the optimal arrangement of five workstations within an 80 × 80 meter production hall.
+The problem concerns the optimal arrangement of five workstations within an 80 × 80 meter production hall.
 
 The objective is to minimize material handling costs based on the flow of materials between workstations and their rectilinear distances, subject to facility dimensions, non-overlapping requirements, and a restricted central aisle.
 
@@ -23,16 +23,16 @@ The project includes:
 
 The project also considers a mathematical optimization formulation of the Flow Free puzzle.
 
-The model represents a grid-based network in which pairs of same-colored points must be connected through horizontal and vertical paths, subject to connectivity and non-intersection requirements.
+The problem involves a grid-based network in which pairs of same-colored points are intended to be connected through horizontal and vertical paths, without intersections.
 
-The puzzle was formulated and implemented using GAMS as an additional optimization task.
+The puzzle was formulated and implemented using GAMS as an additional optimization task. The formulation uses cell-color assignment variables and degree-based constraints to represent the path structure. However, the current formulation does not explicitly guarantee global connectivity between each pair of endpoints.
 
 ## Computational Tools
 
 | Tool | Application |
 |---|---|
 | GAMS | Mathematical optimization and model implementation |
-| Python | Computational implementation using Pyomo |
+| Python | Computational implementation |
 | Pyomo | Algebraic modeling of optimization problems |
 
 ## Repository Structure
@@ -46,9 +46,14 @@ operations-research-2-project/
 │
 ├── mathematical-model/
 │
-├── gams-implementation/
-│
-├── python-implementation/
+├── implementation/
+│   ├── GAMS/
+│   │   ├── facility-layout/
+│   │   └── flow free/
+│   │
+│   └── python/
+│       ├── facility-layout/
+│       └── flow free/
 │
 └── reports/
 ```
@@ -61,7 +66,6 @@ My main contributions included:
 
 - Collaborative development of the mathematical formulation for the facility layout problem.
 - Implementation and solution of the facility layout optimization model using GAMS.
-- Development of the GAMS-based Flow Free puzzle model.
+- Development and implementation of the GAMS-based Flow Free puzzle model.
 
-The Python/Pyomo implementation of the facility layout problem was developed by other team members.
-
+The Python/Pyomo implementations of both the facility layout problem and the Flow Free puzzle were developed by other team members.
