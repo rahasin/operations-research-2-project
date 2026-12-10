@@ -58,9 +58,7 @@ The GAMS model uses the following decision variables:
 The objective is to minimize the total material handling cost, calculated as the weighted sum of rectilinear distances between workstation centers:
 
 $$
-\min Z =
-\sum_{i<j} f_{ij}
-\left(Xdiff_{ij}+Ydiff_{ij}\right)
+\min Z = \sum_{i,j:\,i<j} f_{ij} (Xdiff_{ij} + Ydiff_{ij})
 $$
 
 where $f_{ij}$ represents the transportation cost coefficient between workstations $i$ and $j$.
