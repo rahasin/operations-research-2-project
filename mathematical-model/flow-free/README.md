@@ -41,10 +41,10 @@ The predefined endpoints are specified as follows:
 
 The final formulation uses the following decision variables:
 
-- \(x_{ijk}\): A binary variable equal to 1 if cell \((i,j)\) is assigned to color \(k\), and 0 otherwise.
-- \(z\): A continuous variable representing the objective function value.
+- $x_{ijk}$: A binary variable equal to 1 if cell $(i,j)$ is assigned to color $k$, and 0 otherwise.
+- $z$: A continuous variable representing the objective function value.
 
-The binary variable \(x_{ijk}\) determines which cells are assigned to each color.
+The binary variable $x_{ijk}$ determines which cells are assigned to each color.
 
 ## 4. Mathematical Formulation
 
@@ -52,10 +52,9 @@ The binary variable \(x_{ijk}\) determines which cells are assigned to each colo
 
 The objective is to minimize the total number of colored cells across the grid.
 
-\[
-\min z =
-\sum_{i=1}^{7}\sum_{j=1}^{7}\sum_{k=1}^{6}x_{ijk}
-\]
+$$
+\min z = \sum_{i=1}^{7}\sum_{j=1}^{7}\sum_{k=1}^{6}x_{ijk}
+$$
 
 This objective encourages the model to use the minimum possible number of colored cells while satisfying the constraints.
 
@@ -63,11 +62,11 @@ This objective encourages the model to use the minimum possible number of colore
 
 All predefined endpoints must be assigned to their corresponding colors.
 
-For every predefined point \((i,j,k)\):
+For every predefined point $(i,j,k)$:
 
-\[
+$$
 x_{ijk}=1
-\]
+$$
 
 These constraints ensure that the starting and ending points of each color remain fixed.
 
@@ -75,10 +74,10 @@ These constraints ensure that the starting and ending points of each color remai
 
 Each cell can be assigned to at most one color:
 
-\[
+$$
 \sum_{k=1}^{6}x_{ijk}\leq 1
 \qquad \forall i,j
-\]
+$$
 
 This constraint prevents different colors from occupying the same cell.
 
@@ -86,49 +85,49 @@ This constraint prevents different colors from occupying the same cell.
 
 The path structure is represented by restricting the number of same-color neighboring cells assigned to each selected cell.
 
-Let \(N(i,j)\) denote the set of valid horizontal and vertical neighbors of cell \((i,j)\) within the 7 × 7 grid.
+Let $N(i,j)$ denote the set of valid horizontal and vertical neighbors of cell $(i,j)$ within the 7 × 7 grid.
 
-For predefined endpoint cells, the cell itself and its same-color neighbors must satisfy:
+For predefined endpoint cells:
 
-\[
+$$
 x_{ijk}+
 \sum_{(p,q)\in N(i,j)}x_{pqk}
 =2
-\]
+$$
 
-For other cells, the corresponding condition is:
+For other cells:
 
-\[
+$$
 x_{ijk}+
 \sum_{(p,q)\in N(i,j)}x_{pqk}
 =3
-\]
+$$
 
-These conditions are activated when \(x_{ijk}=1\) and relaxed otherwise using Big-M constraints.
+These conditions are activated when $x_{ijk}=1$ and relaxed otherwise using Big-M constraints.
 
 **For predefined endpoint cells:**
 
-\[
+$$
 2-M(1-x_{ijk})
 \leq
 x_{ijk}+
 \sum_{(p,q)\in N(i,j)}x_{pqk}
 \leq
 2+M(1-x_{ijk})
-\]
+$$
 
 **For other cells:**
 
-\[
+$$
 3-M(1-x_{ijk})
 \leq
 x_{ijk}+
 \sum_{(p,q)\in N(i,j)}x_{pqk}
 \leq
 3+M(1-x_{ijk})
-\]
+$$
 
-where \(M\) is a sufficiently large positive constant.
+where $M$ is a sufficiently large positive constant.
 
 Since each endpoint is fixed to its corresponding color, it must have exactly one same-color neighbor. Similarly, every other selected cell must have exactly two same-color neighbors.
 
@@ -138,9 +137,9 @@ Since each endpoint is fixed to its corresponding color, it must have exactly on
 
 The cell-color assignment variables are binary:
 
-\[
+$$
 x_{ijk}\in\{0,1\}
-\]
+$$
 
 The objective variable is unrestricted in sign in the GAMS implementation.
 
