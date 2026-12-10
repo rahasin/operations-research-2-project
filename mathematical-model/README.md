@@ -2,7 +2,7 @@
 
 This directory contains the mathematical formulations developed for the two optimization problems addressed in the Operations Research II project.
 
-The modeling work was conducted collaboratively by the project team.
+The mathematical modeling work was conducted collaboratively by the project team.
 
 ## 1. Facility Layout Optimization
 
@@ -10,12 +10,12 @@ The facility layout problem aims to determine the optimal positions and orientat
 
 The mathematical formulation considers:
 
-- Workstation location and orientation decisions
-- Rectilinear distances between workstation pairs
-- Material flow between workstations
-- Non-overlapping constraints
-- Production hall boundaries
-- The restricted central aisle
+- Workstation location and orientation decision variables.
+- Rectilinear distances between workstation pairs.
+- Material flow between workstations.
+- Non-overlapping constraints.
+- Production hall boundaries.
+- The restricted central aisle.
 
 The objective is to minimize the total material handling cost while satisfying the spatial and operational constraints.
 
@@ -23,18 +23,24 @@ The model also supports sensitivity analysis involving workstation dimensions an
 
 ## 2. Flow Free Puzzle
 
-The Flow Free problem is formulated as a network-based optimization model.
+The Flow Free problem is formulated as a grid-based optimization model.
 
-The formulation uses a grid representation to model connections between pairs of same-colored points while satisfying the puzzle's path requirements.
+The formulation represents a 7 × 7 grid containing six pairs of same-colored endpoints. The final model uses binary cell-color assignment variables to determine which cells are assigned to each color.
 
 The main modeling considerations include:
 
-- Binary connection and path-selection variables
-- Connectivity requirements for matching colored points
-- Horizontal and vertical movement restrictions
-- Constraints preventing paths from crossing or sharing prohibited connections
+- Binary cell-color assignment variables.
+- Fixed starting and ending points for each color.
+- Single-color assignment constraints.
+- Horizontal and vertical neighborhood restrictions.
+- Degree-based constraints for endpoint and non-endpoint cells.
+- Big-M constraints for activating the path conditions.
 
-The mathematical formulation was developed as part of the project's additional optimization task.
+The endpoint cells are required to have exactly one same-color neighbor, while other selected cells must have exactly two same-color neighbors.
+
+**Modeling limitation:** The degree-based constraints control the local path structure but do not explicitly guarantee global connectivity between each pair of endpoints. Therefore, the formulation does not rule out disconnected cycles.
+
+The Flow Free problem was developed as an additional optimization task within the project.
 
 ## Model Documentation
 
@@ -42,4 +48,3 @@ The detailed mathematical formulations are organized into separate directories:
 
 - `facility-layout/` – Mathematical formulation of the facility layout optimization problem.
 - `flow-free/` – Mathematical formulation of the Flow Free puzzle.
-
